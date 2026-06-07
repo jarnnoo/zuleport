@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="th" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portfolio Guide — Premium Masterclass</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Luxury Design (Cormorant Garamond, Montserrat, Thasadith, Sarabun) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Thasadith:ital,wght@0,400;0,700;1,400;1,700&family=Sarabun:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // กำหนด "Angsana New" และ AngsanaUPC เป็นหลักของภาษาไทย และใช้ Thasadith, Sarabun สำรอง
+                        sans: ['"Angsana New"', 'AngsanaUPC', 'Thasadith', 'Sarabun', 'Montserrat', 'sans-serif'],
+                        serif: ['"Angsana New"', 'AngsanaUPC', 'Thasadith', 'Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0A0A0A',
+                            800: '#121212',
+                            700: '#1F1F1F',
+                            600: '#2C2C2C',
+                            500: '#3D3D3D',
+                            400: '#7A7A7A',
+                            300: '#B5B5B5',
+                            200: '#E5E5E5',
+                            100: '#F5F5F5',
+                            gold: '#C5A880'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* ปรับระดับ Base Font Size ของหน้าเว็บให้แสดงผล Angsana New ออกมาอย่างสง่างาม ชัดเจน และใหญ่พอดีตา */
+        html {
+            font-size: 19px;
+        }
+        * {
+            transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        color 0.3s ease, 
+                        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                        box-shadow 0.4s ease;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+        .dark .glow-hover:hover {
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.02);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5E5E5;
+            border-radius: 3px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #2C2C2C;
+        }
+    </style>
+</head>
+<body class="bg-white text-zinc-900 dark:bg-[#0A0A0A] dark:text-white font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-zinc-100 dark:bg-[#121212] border-b border-zinc-200 dark:border-zinc-800 text-xs py-2 px-4 transition-all">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <span class="text-zinc-600 dark:text-zinc-400 tracking-wider flex items-center gap-1.5 font-semibold">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-luxury-gold animate-pulse animate-duration-[2s]"></i>
+                <span data-i18n="announcement">PREMIUM E-PORTFOLIO ACADEMY & MASTER GUIDES</span>
+            </span>
+            <!-- Quick Language Picker -->
+            <div class="relative inline-block text-left" id="langDropdownContainer">
+                <button onclick="toggleLangDropdown()" class="flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded px-2.5 py-1 text-xs transition">
+                    <i data-lucide="languages" class="w-3.5 h-3.5 text-luxury-gold"></i>
+                    <span id="currentLangName">ไทย</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                </button>
+                <div id="langDropdown" class="hidden absolute right-0 mt-1 w-40 bg-white dark:bg-[#121212] border border-zinc-300 dark:border-zinc-800 rounded shadow-2xl z-50 py-1 text-xs text-zinc-700 dark:text-zinc-300">
+                    <a href="javascript:void(0)" onclick="changeLanguage('th')" class="block px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">ไทย (Thai)</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('en')" class="block px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">English</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('es')" class="block px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">Español</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('zh')" class="block px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">中文 (Chinese)</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('ja')" class="block px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">日本語 (Japanese)</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('ms')" class="block px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">Melayu</a>
+                    <a href="javascript:void(0)" onclick="changeLanguage('pt')" class="block px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">Português</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0A0A0A]/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-serif text-xl font-bold rounded-sm tracking-tighter">
+                    EP
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-lg font-bold tracking-widest text-glow text-black dark:text-white">E-PORTFOLIO</span>
+                    <span class="text-[9px] tracking-[0.25em] text-zinc-500 uppercase" data-i18n="sub-logo">E-Portfolio Academy</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-zinc-600 dark:text-zinc-400">
+                <a href="#hero" class="hover:text-black dark:hover:text-white transition" data-i18n="menu-home">หน้าหลัก</a>
+                <a href="#portfolio-guide" class="hover:text-black dark:hover:text-white transition" data-i18n="menu-portfolio">คู่มือโครงสร้าง</a>
+                <a href="#star-section" class="hover:text-black dark:hover:text-white transition" data-i18n="menu-star">กลยุทธ์ STAR</a>
+                <a href="#visual-design" class="hover:text-black dark:hover:text-white transition" data-i18n="menu-design">สุนทรียศาสตร์และการจัดวาง</a>
+                <a href="#tips" class="hover:text-black dark:hover:text-white transition" data-i18n="menu-tips">เทคนิคควรรู้</a>
+                <a href="#developer" class="hover:text-black dark:hover:text-white transition" data-i18n="menu-dev">ผู้พัฒนา</a>
+            </nav>
+
+            <!-- Right Utilities -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle Button (Day / Night switch) -->
+                <button onclick="toggleTheme()" class="p-2 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-300 dark:border-zinc-850 rounded-full transition" aria-label="Toggle Theme">
+                    <!-- Sun icon shown when Dark mode is active (click to go light) -->
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block" id="sunIcon"></i>
+                    <!-- Moon icon shown when Light mode is active (click to go dark) -->
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden" id="moonIcon"></i>
+                </button>
+                
+                <!-- CTA Button -->
+                <a href="#portfolio-guide" class="hidden sm:inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-xs font-semibold px-4 py-2.5 rounded-sm transition tracking-wider uppercase">
+                    <span data-i18n="cta-start">เริ่มเรียนรู้</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-sm">
+                    <i data-lucide="menu" class="w-5 h-5" id="menuOpenIcon"></i>
+                    <i data-lucide="x" class="w-5 h-5 hidden" id="menuCloseIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden fixed inset-0 z-30 bg-white/98 dark:bg-[#0A0A0A]/98 pt-24 px-6 flex flex-col gap-5 text-xl tracking-wider text-zinc-600 dark:text-zinc-400 transition">
+        <a href="#hero" onclick="toggleMobileMenu()" class="hover:text-black dark:hover:text-white py-2 border-b border-zinc-100 dark:border-zinc-900" data-i18n="menu-home">หน้าหลัก</a>
+        <a href="#portfolio-guide" onclick="toggleMobileMenu()" class="hover:text-black dark:hover:text-white py-2 border-b border-zinc-100 dark:border-zinc-900" data-i18n="menu-portfolio">คู่มือโครงสร้าง</a>
+        <a href="#star-section" onclick="toggleMobileMenu()" class="hover:text-black dark:hover:text-white py-2 border-b border-zinc-100 dark:border-zinc-900" data-i18n="menu-star">กลยุทธ์ STAR</a>
+        <a href="#visual-design" onclick="toggleMobileMenu()" class="hover:text-black dark:hover:text-white py-2 border-b border-zinc-100 dark:border-zinc-900" data-i18n="menu-design">สุนทรียศาสตร์และการจัดวาง</a>
+        <a href="#tips" onclick="toggleMobileMenu()" class="hover:text-black dark:hover:text-white py-2 border-b border-zinc-100 dark:border-zinc-900" data-i18n="menu-tips">เทคนิคควรรู้</a>
+        <a href="#developer" onclick="toggleMobileMenu()" class="hover:text-black dark:hover:text-white py-2" data-i18n="menu-dev">ผู้พัฒนา</a>
+        
+        <!-- Mobile Interactive Language Panel -->
+        <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-900">
+            <span class="text-xs tracking-widest text-zinc-400 block mb-3 font-sans">เลือกภาษา / SELECT LANGUAGE</span>
+            <div class="grid grid-cols-2 gap-2 text-xs font-sans">
+                <button onclick="changeLanguage('th'); toggleMobileMenu()" class="text-left px-3 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-sm text-zinc-700 dark:text-zinc-300">TH (ไทย)</button>
+                <button onclick="changeLanguage('en'); toggleMobileMenu()" class="text-left px-3 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-sm text-zinc-700 dark:text-zinc-300">EN (English)</button>
+                <button onclick="changeLanguage('zh'); toggleMobileMenu()" class="text-left px-3 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-sm text-zinc-700 dark:text-zinc-300">ZH (中文)</button>
+                <button onclick="changeLanguage('ja'); toggleMobileMenu()" class="text-left px-3 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-sm text-zinc-700 dark:text-zinc-300">JA (日本語)</button>
+                <button onclick="changeLanguage('ms'); toggleMobileMenu()" class="text-left px-3 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-sm text-zinc-700 dark:text-zinc-300">MS (Melayu)</button>
+                <button onclick="changeLanguage('es'); toggleMobileMenu()" class="text-left px-3 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-sm text-zinc-700 dark:text-zinc-300">ES (Español)</button>
+                <button onclick="changeLanguage('pt'); toggleMobileMenu()" class="text-left px-3 py-2 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-sm text-zinc-700 dark:text-zinc-300">PT (Português)</button>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="#portfolio-guide" onclick="toggleMobileMenu()" class="w-full flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black py-3 rounded-sm font-semibold text-sm tracking-wider uppercase">
+                <span data-i18n="cta-start">เริ่มเรียนรู้</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden min-h-[90vh] flex items-center justify-center px-6 py-24 bg-gradient-to-b from-white via-zinc-50 to-white dark:from-[#0A0A0A] dark:via-[#121212] dark:to-[#0A0A0A] border-b border-zinc-200 dark:border-zinc-900">
+        <!-- Background Grid Effect -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1f1f1f_1px,transparent_1px),linear-gradient(to_bottom,#1f1f1f_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-25"></div>
+        
+        <div class="relative max-w-5xl mx-auto text-center z-10 flex flex-col items-center">
+            <!-- Luxury Pill -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-xs tracking-wider text-zinc-500 dark:text-zinc-400 uppercase font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white animate-ping"></span>
+                <span data-i18n="badge">The Masterclass Blueprint</span>
+            </div>
+            
+            <!-- Main Serif Headline -->
+            <h1 class="font-serif text-5xl md:text-8xl font-normal leading-tight tracking-tight mb-8">
+                <span class="text-zinc-400 dark:text-zinc-500 italic block mb-2 font-light" data-i18n="hero-title-sub">Elevate Your Presence</span>
+                <span class="bg-gradient-to-r from-zinc-900 via-zinc-700 to-black dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent font-medium" data-i18n="hero-title-main">E-Portfolio Masterclass</span>
+            </h1>
+
+            <!-- Elegant Paragraph -->
+            <p class="max-w-2xl text-zinc-600 dark:text-zinc-400 text-base md:text-lg font-light leading-relaxed mb-12 tracking-wide" data-i18n="hero-desc">
+                เรียนรู้วิธีการออกแบบ วางโครงสร้าง และสร้างสรรค์ E-Portfolio และ Portfolio เพื่อเตรียมสมัครงานหรือสมัครเรียนระดับเทพ ด้วยกระบวนการคิด ทฤษฎีความงาม และเทคนิคการเล่าเรื่องเชิงลึกระดับสากล
+            </p>
+
+            <!-- Call to Actions -->
+            <div class="flex flex-col sm:flex-row gap-5 w-full sm:w-auto justify-center">
+                <a href="#portfolio-guide" class="group flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 px-8 py-4 rounded-sm font-semibold tracking-wider text-sm uppercase transition-all duration-300 shadow-lg">
+                    <span data-i18n="hero-cta-1">ศึกษาคู่มือโครงสร้าง</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1.5"></i>
+                </a>
+            </div>
+
+            <!-- Stats/Highlights Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 w-full max-w-4xl border-t border-zinc-200 dark:border-zinc-900 pt-12 text-center">
+                <div>
+                    <div class="font-serif text-3xl md:text-4xl font-light mb-1 text-black dark:text-white" data-i18n="stat-1-num">7 ภาษา</div>
+                    <div class="text-xs tracking-wider text-zinc-500 uppercase font-semibold" data-i18n="stat-1-lbl">สลับเพื่อเรียนรู้ทันที</div>
+                </div>
+                <div>
+                    <div class="font-serif text-3xl md:text-4xl font-light mb-1 text-black dark:text-white" data-i18n="stat-2-num">STAR Method</div>
+                    <div class="text-xs tracking-wider text-zinc-500 uppercase font-semibold" data-i18n="stat-2-lbl">วิธีการเขียนผลงานแบบมืออาชีพ</div>
+                </div>
+                <div>
+                    <div class="font-serif text-3xl md:text-4xl font-light mb-1 text-black dark:text-white" data-i18n="stat-3-num">100% Free</div>
+                    <div class="text-xs tracking-wider text-zinc-500 uppercase font-semibold" data-i18n="stat-3-lbl">ไม่มีค่าใช้จ่ายแอบแฝง</div>
+                </div>
+                <div>
+                    <div class="font-serif text-3xl md:text-4xl font-light mb-1 text-black dark:text-white" data-i18n="stat-4-num">Universal</div>
+                    <div class="text-xs tracking-wider text-zinc-500 uppercase font-semibold" data-i18n="stat-4-lbl">ใช้ยื่นสมัครงานและเรียนต่อ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: THE CORE PORTFOLIO STRUCTURE -->
+    <section id="portfolio-guide" class="py-24 px-6 bg-zinc-50 dark:bg-[#121212] border-b border-zinc-200 dark:border-zinc-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-xs tracking-[0.3em] text-zinc-400 dark:text-zinc-500 uppercase block mb-4 font-semibold" data-i18n="port-section-subtitle">THE BLUEPRINT FOR SUCCESS</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-light tracking-tight mb-6 text-black dark:text-white" data-i18n="port-section-title">
+                    โครงสร้างและหลักสูตรพื้นฐาน E-Portfolio / Portfolio
+                </h2>
+                <p class="text-zinc-600 dark:text-zinc-400 font-light" data-i18n="port-section-desc">
+                    การวางลำดับเนื้อหาใน Portfolio เปรียบเสมือนการกำกับภาพยนตร์สั้น ผู้ประเมินมีเวลาอ่านเฉลี่ย 3 นาที ดังนั้นลำดับข้อมูลที่คมชัดจึงสร้างผลลัพธ์แตกต่างอย่างมหาศาล
+                </p>
+            </div>
+
+            <!-- Deep Content Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1: Page Cover -->
+                <div class="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-zinc-800 p-8 hover:border-zinc-400 dark:hover:border-zinc-500 transition duration-300 flex flex-col justify-between glow-hover rounded-sm">
+                    <div>
+                        <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 flex items-center justify-center mb-6 rounded-sm text-black dark:text-white">
+                            <i data-lucide="image" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light mb-4 text-black dark:text-white" data-i18n="struct-card-1-title">1. หน้าปก (Page Cover)</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed" data-i18n="struct-card-1-desc">
+                            หน้าด่านแรกที่ต้องดึงดูดสายตาอย่างดีเยี่ยม ไม่ควรใส่รายละเอียดหนาแน่นจนเกินไป เน้นการใช้ชื่อผู้สมัคร ภาพบุคคลที่ดูสุภาพ และชื่อเป้าหมายคณะ/ตำแหน่งที่ชัดเจนด้วยฟอนต์ที่อ่านง่ายที่สุด
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Resume/Profile -->
+                <div class="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-zinc-800 p-8 hover:border-zinc-400 dark:hover:border-zinc-500 transition duration-300 flex flex-col justify-between glow-hover rounded-sm">
+                    <div>
+                        <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 flex items-center justify-center mb-6 rounded-sm text-black dark:text-white">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light mb-4 text-black dark:text-white" data-i18n="struct-card-2-title">2. ประวัติส่วนตัว (Resume)</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed" data-i18n="struct-card-2-desc">
+                            หน้าสรุปชีวิตและทักษะของคุณในแผ่นเดียว จัดวางประวัติการศึกษา ทักษะหลัก (Core Hard/Soft Skills) ช่องทางการติดต่อ และประวัติกิจกรรมที่ตรงเป้าหมายที่สุดไว้เป็นกลุ่มก้อนอย่างประณีต
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Highlight Projects -->
+                <div class="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-zinc-800 p-8 hover:border-zinc-400 dark:hover:border-zinc-500 transition duration-300 flex flex-col justify-between glow-hover rounded-sm">
+                    <div>
+                        <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 flex items-center justify-center mb-6 rounded-sm text-black dark:text-white">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light mb-4 text-black dark:text-white" data-i18n="struct-card-3-title">3. ผลงานเด่น (Selected Works)</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed" data-i18n="struct-card-3-desc">
+                            หัวใจสำคัญของ Portfolio เลือกเฉพาะงานที่โดดเด่นที่สุดจำนวน 3-5 ชิ้นมาวิเคราะห์และโชว์วิธีการสร้างระบบ แก้ไขปัญหา และความสำเร็จ โดยไม่ควรระดมใส่ผลงานที่ไม่สมบูรณ์เข้าไป
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Certificates -->
+                <div class="bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-zinc-800 p-8 hover:border-zinc-400 dark:hover:border-zinc-500 transition duration-300 flex flex-col justify-between glow-hover rounded-sm">
+                    <div>
+                        <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 flex items-center justify-center mb-6 rounded-sm text-black dark:text-white">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light mb-4 text-black dark:text-white" data-i18n="struct-card-4-title">4. การรับรองและกิจกรรม (Credentials)</h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed" data-i18n="struct-card-4-desc">
+                            เกียรติบัตรและหลักฐานประกอบกิจกรรมนอกหลักสูตร จัดระเบียบภาพถ่ายร่วมกิจกรรมพร้อมเขียนคำอธิบายสั้นๆ เกี่ยวกับการเรียนรู้ที่ได้รับ ไม่ควรวางภาพซ้อนกันอย่างกระจัดกระจายและสะเปะสะปะ
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE STAR WORKSHOP SIMULATOR -->
+    <section id="star-section" class="py-24 px-6 bg-white dark:bg-[#0A0A0A] border-b border-zinc-200 dark:border-zinc-900">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs tracking-[0.3em] text-zinc-400 dark:text-zinc-500 uppercase block mb-4 font-semibold" data-i18n="star-subtitle">STORYTELLING METHODOLOGY</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-light tracking-tight mb-6 text-black dark:text-white" data-i18n="star-title">
+                    วิธีอธิบายผลงานด้วยกรอบแนวคิด "STAR Method"
+                </h2>
+                <p class="text-zinc-600 dark:text-zinc-400 font-light text-sm" data-i18n="star-desc">
+                    กรอบความคิดระดับสากลที่ใช้ในวงการเทคโนโลยีและการประเมินระดับสูง เพื่อทำให้ผลงานที่ดูเรียบง่าย ดูเป็นระบบและวัดผลได้อย่างเป็นสากล
+                </p>
+            </div>
+
+            <!-- STAR Interactive Workshop Interface -->
+            <div class="bg-zinc-50 dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 p-6 md:p-8 rounded-sm shadow-xl">
+                <!-- Tabs for STAR -->
+                <div class="grid grid-cols-4 gap-2 mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+                    <button onclick="switchSTARTab('s')" id="tab-s" class="py-2 text-center text-xs md:text-sm font-mono tracking-widest uppercase font-semibold text-zinc-900 dark:text-white border-b-2 border-zinc-900 dark:border-white">S — Situation</button>
+                    <button onclick="switchSTARTab('t')" id="tab-t" class="py-2 text-center text-xs md:text-sm font-mono tracking-widest uppercase font-semibold text-zinc-400 dark:text-zinc-500 border-b-2 border-transparent">T — Task</button>
+                    <button onclick="switchSTARTab('a')" id="tab-a" class="py-2 text-center text-xs md:text-sm font-mono tracking-widest uppercase font-semibold text-zinc-400 dark:text-zinc-500 border-b-2 border-transparent">A — Action</button>
+                    <button onclick="switchSTARTab('r')" id="tab-r" class="py-2 text-center text-xs md:text-sm font-mono tracking-widest uppercase font-semibold text-zinc-400 dark:text-zinc-500 border-b-2 border-transparent">R — Result</button>
+                </div>
+
+                <!-- Tab Display Area -->
+                <div class="space-y-6 min-h-[220px] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span id="starLetter" class="font-serif text-3xl font-bold text-luxury-gold">S</span>
+                            <h4 id="starTitle" class="font-serif text-xl font-normal text-black dark:text-white">Situation (สถานการณ์)</h4>
+                        </div>
+                        <p id="starBody" class="text-sm md:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed font-light">
+                            ปูพื้นฐานปัญหาหรือบริบทของโปรเจกต์ที่ทำเพื่อแสดงให้เห็นถึงความจำเป็นและเป้าหมายหลัก เช่น: "ในภาคเรียนที่ผ่านมา เกิดปัญหาที่เพื่อนนักเรียนขาดระบบลงทะเบียนเข้าค่ายที่มีประสิทธิผล ทำให้เกิดความวุ่นวาย"
+                        </p>
+                    </div>
+
+                    <!-- Simulator Profession Selectors -->
+                    <div class="pt-6 border-t border-zinc-200 dark:border-zinc-850 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <span class="text-xs text-zinc-400 dark:text-zinc-500 uppercase tracking-widest font-sans font-semibold">คลิกเลือกสไตล์ตัวอย่างอาชีพ:</span>
+                        <div class="flex gap-2">
+                            <button onclick="changeSTARStyle('edu')" id="style-edu" class="px-3 py-1 bg-black dark:bg-white text-white dark:text-black text-xs font-mono rounded-sm transition">Education (ด้านการเรียน)</button>
+                            <button onclick="changeSTARStyle('dev')" id="style-dev" class="px-3 py-1 bg-zinc-200 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white text-xs font-mono rounded-sm transition">Tech/Dev (ด้านเทคโนโลยี)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: VISUAL DESIGN & LAYOUT PRINCIPLES -->
+    <section id="visual-design" class="py-24 px-6 bg-zinc-50 dark:bg-[#121212] border-b border-zinc-200 dark:border-zinc-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs tracking-[0.3em] text-zinc-400 dark:text-zinc-500 uppercase block font-semibold" data-i18n="visual-subtitle">THE ART OF BALANCE</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light leading-tight tracking-tight text-black dark:text-white" data-i18n="visual-title">
+                        สุนทรียศาสตร์และการจัดวางพื้นที่ว่าง
+                    </h2>
+                    <p class="text-zinc-600 dark:text-zinc-400 font-light leading-relaxed text-sm" data-i18n="visual-desc">
+                        โครงสร้างของความงามเริ่มต้นที่การเว้นช่องว่าง (Whitespace) แฟ้มสะสมผลงานระดับแนวหน้าจะไม่เบียดเสียดข้อมูลไปทุกซอกมุม แต่จะใช้พื้นที่ว่างที่เหมาะสมในการนำสายตาของผู้ประเมินสู่จุดสำคัญทีละสเต็ป
+                    </p>
+
+                    <!-- Design Rules -->
+                    <div class="space-y-4 pt-4 border-t border-zinc-200 dark:border-zinc-850">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center shrink-0 border border-zinc-300 dark:border-zinc-800 text-black dark:text-white text-xs font-mono">60</div>
+                            <div>
+                                <h4 class="font-semibold text-sm tracking-wide text-zinc-800 dark:text-zinc-300" data-i18n="rule-1-title">60% Primary Color Rule</h4>
+                                <p class="text-xs text-zinc-500" data-i18n="rule-1-desc">ใช้สีพื้นหลังสะอาดตาและสงบ (ขาว หรือ ดำ) เพื่อเป็นผืนพรมของผลงานทั้งหมด</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center shrink-0 border border-zinc-300 dark:border-zinc-800 text-black dark:text-white text-xs font-mono">30</div>
+                            <div>
+                                <h4 class="font-semibold text-sm tracking-wide text-zinc-800 dark:text-zinc-300" data-i18n="rule-2-title">30% Typography Structure</h4>
+                                <p class="text-xs text-zinc-500" data-i18n="rule-2-desc">ใช้น้ำหนักและขนาดอักษรที่ต่างกันเพื่อสร้างลำดับชั้นสายตาของข้อมูล (Hierarchy)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Demo Card -->
+                <div class="lg:col-span-7 bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-zinc-800 p-8 rounded-sm relative overflow-hidden shadow-xl">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-zinc-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="flex justify-between items-center mb-6 border-b border-zinc-150 dark:border-zinc-900 pb-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-zinc-500" data-i18n="visual-demo-lbl">DESIGN CONTRAST DEMONSTRATION</span>
+                        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
+                    </div>
+
+                    <!-- Graphic Contrast Demo -->
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <div class="text-[10px] font-mono tracking-widest text-zinc-400 dark:text-zinc-500 uppercase">Typography Contrast</div>
+                            <div class="border border-zinc-200 dark:border-zinc-850 p-4 rounded-sm bg-zinc-50 dark:bg-zinc-950">
+                                <h1 class="font-serif text-3xl font-light text-black dark:text-white mb-1">Headline Text (Angsana New)</h1>
+                                <p class="text-xs text-zinc-500 leading-relaxed font-light">
+                                    นี่คือตัวหนังสือปกติในเนื้อความที่มีสัดส่วนของขนาดที่แตกต่างจากตัวหัวข้อใหญ่ เพื่อลดความสับสนและดึงโฟกัสในการอ่านให้กระชับยิ่งขึ้น
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Alignment Rule Grid -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="border border-zinc-200 dark:border-zinc-850 p-4 rounded-sm bg-zinc-50 dark:bg-zinc-950 space-y-1">
+                                <span class="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 uppercase">Correct Layout Alignment</span>
+                                <div class="w-full h-1 bg-zinc-300 dark:bg-zinc-800 rounded-full"></div>
+                                <div class="w-3/4 h-1 bg-zinc-300 dark:bg-zinc-800 rounded-full"></div>
+                                <div class="w-1/2 h-1 bg-zinc-300 dark:bg-zinc-800 rounded-full"></div>
+                            </div>
+                            <div class="border border-zinc-200 dark:border-zinc-850 p-4 rounded-sm bg-zinc-50 dark:bg-zinc-950 flex flex-col justify-between">
+                                <span class="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 uppercase">Grid Balance</span>
+                                <div class="grid grid-cols-3 gap-1">
+                                    <div class="h-3 bg-zinc-200 dark:bg-zinc-850 rounded-sm"></div>
+                                    <div class="h-3 bg-zinc-200 dark:bg-zinc-850 rounded-sm"></div>
+                                    <div class="h-3 bg-zinc-200 dark:bg-zinc-850 rounded-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PORTFOLIO CHECKER SECTION -->
+    <section class="py-20 px-6 bg-white dark:bg-[#0A0A0A] border-b border-zinc-200 dark:border-zinc-900">
+        <div class="max-w-4xl mx-auto bg-zinc-50 dark:bg-[#0F0F0F] border border-zinc-200 dark:border-zinc-900 rounded-sm p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-zinc-500/5 rounded-full blur-2xl"></div>
+            
+            <div class="text-center md:text-left mb-8">
+                <span class="text-xs tracking-[0.25em] text-zinc-400 dark:text-zinc-500 uppercase font-semibold" data-i18n="checker-subtitle">E-PORTFOLIO AUDIT SYSTEM</span>
+                <h3 class="font-serif text-3xl font-light mt-2 text-black dark:text-white" data-i18n="checker-title">ประเมินความพร้อมของ Portfolio ของคุณ</h3>
+                <p class="text-sm text-zinc-500 mt-2 font-light" data-i18n="checker-desc">ตรวจสอบหัวข้อสำคัญเหล่านี้ เพื่อประเมินคะแนนความสมบูรณ์แบบก่อนส่งให้ผู้คัดเลือกตัวจริง</p>
+            </div>
+
+            <!-- Checklist Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8 text-sm text-zinc-700 dark:text-zinc-300 font-sans">
+                <label class="flex items-center gap-3.5 p-4 rounded-sm bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-650 cursor-pointer select-none">
+                    <input type="checkbox" onchange="calculateScore()" class="w-4.5 h-4.5 accent-black dark:accent-white rounded bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-750" value="20">
+                    <span data-i18n="chk-1">หน้าปกสวยงาม คมชัด ดึงดูดสายตาแรกเห็น</span>
+                </label>
+                <label class="flex items-center gap-3.5 p-4 rounded-sm bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-650 cursor-pointer select-none">
+                    <input type="checkbox" onchange="calculateScore()" class="w-4.5 h-4.5 accent-black dark:accent-white rounded bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-750" value="20">
+                    <span data-i18n="chk-2">หน้าประวัติย่อ (Resume) สรุปความสามารถหลักชัดเจน</span>
+                </label>
+                <label class="flex items-center gap-3.5 p-4 rounded-sm bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-650 cursor-pointer select-none">
+                    <input type="checkbox" onchange="calculateScore()" class="w-4.5 h-4.5 accent-black dark:accent-white rounded bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-750" value="20">
+                    <span data-i18n="chk-3">เลือกผลงานเด่น (Highlight) ไม่เกิน 3-5 ชิ้นหลัก</span>
+                </label>
+                <label class="flex items-center gap-3.5 p-4 rounded-sm bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-650 cursor-pointer select-none">
+                    <input type="checkbox" onchange="calculateScore()" class="w-4.5 h-4.5 accent-black dark:accent-white rounded bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-750" value="20">
+                    <span data-i18n="chk-4">ใช้รูปแบบการอธิบายผลงานด้วยกรอบแนวคิด STAR</span>
+                </label>
+                <label class="flex items-center gap-3.5 p-4 rounded-sm bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-650 cursor-pointer select-none">
+                    <input type="checkbox" onchange="calculateScore()" class="w-4.5 h-4.5 accent-black dark:accent-white rounded bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-750" value="10">
+                    <span data-i18n="chk-5">มีข้อมูลติดต่อครบถ้วน โทรศัพท์ อีเมล ลิงก์ออนไลน์</span>
+                </label>
+                <label class="flex items-center gap-3.5 p-4 rounded-sm bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-650 cursor-pointer select-none">
+                    <input type="checkbox" onchange="calculateScore()" class="w-4.5 h-4.5 accent-black dark:accent-white rounded bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-750" value="10">
+                    <span data-i18n="chk-6">ตรวจสอบตัวสะกด ไวยากรณ์ครบถ้วน 100%</span>
+                </label>
+            </div>
+
+            <!-- Score Visualizer bar -->
+            <div class="border-t border-zinc-200 dark:border-zinc-900 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="w-full bg-zinc-200 dark:bg-zinc-900 h-2.5 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-zinc-400 to-black dark:from-zinc-700 dark:to-white w-0 transition-all duration-500"></div>
+                </div>
+                <div class="flex items-center gap-4 shrink-0 justify-between md:justify-end">
+                    <span class="text-zinc-400 dark:text-zinc-500 uppercase tracking-widest text-xs font-semibold" data-i18n="checker-readiness">READINESS</span>
+                    <span id="scoreText" class="font-serif text-3xl font-light text-black dark:text-white">0%</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Feedback Toast -->
+            <div id="feedbackBox" class="hidden mt-6 p-4 rounded-sm bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-center text-xs text-zinc-600 dark:text-zinc-400">
+                <!-- Dynamic text populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PRO TIPS & TRICKS SECTION -->
+    <section id="tips" class="py-24 px-6 max-w-7xl mx-auto border-b border-zinc-200 dark:border-zinc-900">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+            <div>
+                <span class="text-xs tracking-[0.3em] text-zinc-400 dark:text-zinc-500 uppercase block mb-4 font-semibold" data-i18n="tips-subtitle">ADVANCED STRATEGY</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-light tracking-tight text-black dark:text-white" data-i18n="tips-title">
+                    เทคนิคและสิ่งที่ควรรู้สำหรับ E-Portfolio
+                </h2>
+            </div>
+            <div class="mt-4 md:mt-0 max-w-md">
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 font-light" data-i18n="tips-desc">
+                    การทำแฟ้มสะสมผลงานออนไลน์ที่ดี ไม่เพียงแค่สวยงาม แต่ต้องแสดงออกถึงความเป็นมืออาชีพ ความใส่ใจในรายละเอียด และความทันสมัยทางด้านทักษะความรู้
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Tip Item 1 -->
+            <div class="p-6 bg-zinc-50 dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-850 rounded-sm transition duration-200">
+                <span class="text-zinc-400 dark:text-zinc-600 font-mono text-xs block mb-3">TIP 01</span>
+                <h4 class="font-serif text-xl font-normal text-black dark:text-white mb-2" data-i18n="tip-1-title">ใช้ลิงก์สั้นและ QR Code</h4>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-light" data-i18n="tip-1-desc">
+                    หากทำแฟ้มสะสมผลงานแบบรูปเล่มเพื่อยื่นสัมภาษณ์ ต้องมี QR Code ลิงก์ตรงไปยังตัว E-Portfolio หรือวิดีโอแนะนำตัว เพื่อสร้างความลื่นไหลในการตรวจสอบข้อมูล
+                </p>
+            </div>
+
+            <!-- Tip Item 2 -->
+            <div class="p-6 bg-zinc-50 dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-850 rounded-sm transition duration-200">
+                <span class="text-zinc-400 dark:text-zinc-600 font-mono text-xs block mb-3">TIP 02</span>
+                <h4 class="font-serif text-xl font-normal text-black dark:text-white mb-2" data-i18n="tip-2-title">การปรับแต่งความละเอียดรูปภาพ</h4>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-light" data-i18n="tip-2-desc">
+                    รูปผลงานต้องคมชัดแต่ไฟล์ต้องไม่หนักจนเกินไป การเปิดหน้าเว็บ E-Portfolio ที่ช้ากว่า 5 วินาทีมักส่งผลลบต่อความประทับใจแรกของผู้พิจารณา
+                </p>
+            </div>
+
+            <!-- Tip Item 3 -->
+            <div class="p-6 bg-zinc-50 dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-850 rounded-sm transition duration-200">
+                <span class="text-zinc-400 dark:text-zinc-600 font-mono text-xs block mb-3">TIP 03</span>
+                <h4 class="font-serif text-xl font-normal text-black dark:text-white mb-2" data-i18n="tip-3-title">การเชื่อมโยง Github และ LinkedIn</h4>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-light" data-i18n="tip-3-desc">
+                    สำหรับนักพัฒนาระบบ การเชื่อมโยงไปยังหน้าโปรไฟล์หลักที่มีประวัติงานจริง จะช่วยยกระดับความน่าเชื่อถือและความโปร่งใสของผลงานอย่างมาก
+                </p>
+            </div>
+
+            <!-- Tip Item 4 -->
+            <div class="p-6 bg-zinc-50 dark:bg-[#121212] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-850 rounded-sm transition duration-200">
+                <span class="text-zinc-400 dark:text-zinc-600 font-mono text-xs block mb-3">TIP 04</span>
+                <h4 class="font-serif text-xl font-normal text-black dark:text-white mb-2" data-i18n="tip-4-title">ระบบสลับภาษาหลายภาษา</h4>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-light" data-i18n="tip-4-desc">
+                    หากยื่นผลงานในองค์กรข้ามชาติหรือสถาบันระดับนานาชาติ ความสามารถในการสลับภาษาช่วยสื่อถึงความเป็นพลเมืองระดับโลก (Global Citizen) ได้เป็นอย่างดี
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEVELOPER SECTION -->
+    <section id="developer" class="py-24 px-6 bg-zinc-50 dark:bg-[#121212]">
+        <div class="max-w-4xl mx-auto border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0A0A0A] p-8 md:p-12 rounded-sm relative overflow-hidden shadow-2xl">
+            <!-- Subtle Accent corners -->
+            <div class="absolute top-0 left-0 w-2 h-2 bg-black dark:bg-white"></div>
+            <div class="absolute bottom-0 right-0 w-2 h-2 bg-black dark:bg-white"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                <!-- Left: Profile Image -->
+                <div class="md:col-span-5 flex flex-col items-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-1.5 bg-black/5 dark:bg-white/10 rounded-sm blur opacity-25 group-hover:opacity-50 transition duration-300"></div>
+                        <div class="relative w-48 h-48 md:w-56 md:h-56 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-2 rounded-sm flex items-center justify-center overflow-hidden">
+                            <!-- Image URL from Google Drive with Error handling fallback to placeholder -->
+                            <img 
+                                id="devImage"
+                                src="https://lh3.googleusercontent.com/d/1n9nyU7VYebaXKCoHRcyQeGM5MP9EXPP7" 
+                                alt="นาย ภูธเนศ วงษ์นา" 
+                                class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition duration-500"
+                                onerror="handleImageLoadError()"
+                            />
+                        </div>
+                    </div>
+                    <!-- Badge under image -->
+                    <div class="mt-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] tracking-widest text-zinc-600 dark:text-zinc-400 px-3 py-1 uppercase rounded-sm font-semibold" data-i18n="dev-badge">
+                        Lead Developer
+                    </div>
+                </div>
+
+                <!-- Right: Information & Details -->
+                <div class="md:col-span-7 space-y-6">
+                    <span class="text-xs tracking-[0.3em] text-zinc-400 dark:text-zinc-500 uppercase block font-semibold" data-i18n="dev-sub">ABOUT THE DEVELOPER</span>
+                    <div>
+                        <h3 class="font-serif text-3xl font-light mb-1 text-black dark:text-white" data-i18n="dev-name">นาย ภูธเนศ วงษ์นา</h3>
+                        <p class="text-xs tracking-wider text-zinc-500 uppercase font-semibold" data-i18n="dev-role">Educational & Portfolio Consultant</p>
+                    </div>
+                    
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 font-light leading-relaxed" data-i18n="dev-bio">
+                        มุ่งมั่นพัฒนาระบบและให้คำปรึกษาการสร้างสรรค์แฟ้มสะสมผลงานระดับมืออาชีพ เพื่อลดช่องว่างระหว่างไอเดียและการนำเสนอจริง ทำให้คุณพร้อมสำหรับการสมัครงานระดับพรีเมียมและเรียนต่อในสถาบันที่หวังไว้
+                    </p>
+
+                    <!-- Contact Details -->
+                    <div class="pt-4 border-t border-zinc-200 dark:border-zinc-900 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono text-zinc-500">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-zinc-500"></i>
+                            <span class="text-zinc-600 dark:text-zinc-400">phuthanet.w@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-zinc-500"></i>
+                            <span class="text-zinc-600 dark:text-zinc-400">eportfolio-blueprint.io</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LUXURY FOOTER -->
+    <footer class="bg-zinc-50 dark:bg-[#0A0A0A] border-t border-zinc-200 dark:border-zinc-900 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-serif text-base font-bold rounded-sm">EP</div>
+                <span class="font-serif text-sm tracking-widest text-zinc-800 dark:text-zinc-300 font-bold">E-PORTFOLIO ACADEMY &copy; 2026</span>
+            </div>
+            
+            <p class="text-xs text-zinc-500 dark:text-zinc-600 font-light text-center md:text-right" data-i18n="footer-copyright">
+                ออกแบบมาเพื่อยกระดับทักษะการทำ Portfolio อย่างมีประสิทธิภาพสูงสุด ขับเคลื่อนด้วยมาตรฐานสากล
+            </p>
+        </div>
+    </footer>
+
+    <!-- Translation / Interactive Multi-language Engine -->
+    <script>
+        // Multi-language dictionary containing 7 specified languages: TH, EN, ES, ZH, JA, MS, PT
+        const translations = {
+            th: {
+                "announcement": "สถาบันแนะแนวและคู่มือการทำ E-PORTFOLIO ระดับพรีเมียม",
+                "sub-logo": "สถาบันคู่มือแนะนำแฟ้มสะสมผลงาน",
+                "menu-home": "หน้าหลัก",
+                "menu-portfolio": "คู่มือโครงสร้าง",
+                "menu-star": "กลยุทธ์ STAR",
+                "menu-design": "สุนทรียศาสตร์และการจัดวาง",
+                "menu-tips": "เทคนิคควรรู้",
+                "menu-dev": "ผู้พัฒนา",
+                "cta-start": "เริ่มเรียนรู้",
+                "badge": "อนาคตเริ่มต้นที่นี่",
+                "hero-title-sub": "ปลดล็อกศักยภาพในตัวคุณ",
+                "hero-title-main": "E-Portfolio Masterclass",
+                "hero-desc": "เรียนรู้วิธีสร้าง E-Portfolio และ Portfolio เพื่อเตรียมตัวสมัครงานหรือสมัครเรียน ด้วยเทคนิคและทฤษฎีระดับสากลที่ช่วยให้คุณโดดเด่นเหนือใคร",
+                "stat-1-num": "7 ภาษา",
+                "stat-1-lbl": "สลับการเรียนรู้ได้ทันที",
+                "stat-2-num": "STAR Method",
+                "stat-2-lbl": "วิธีการเขียนผลงานแบบสากล",
+                "stat-3-num": "100%",
+                "stat-3-lbl": "เรียนรู้ฟรีตลอดชีพ",
+                "stat-4-num": "Premium",
+                "stat-4-lbl": "การดีไซน์ระดับสากล",
+                "checker-subtitle": "ระบบทดสอบและประเมิน E-PORTFOLIO",
+                "checker-title": "ประเมินความพร้อมของ Portfolio",
+                "checker-desc": "ทำเครื่องหมายในส่วนงานที่คุณทำเสร็จสิ้นแล้ว เพื่อตรวจสอบความพร้อมเชิงโครงสร้างทางสถิติ",
+                "chk-1": "หน้าปกสวยงาม คมชัด ดึงดูดสายตาแรกเห็น",
+                "chk-2": "หน้าประวัติย่อ (Resume) สรุปความสามารถหลักชัดเจน",
+                "chk-3": "เลือกผลงานเด่น (Highlight) ไม่เกิน 3-5 ชิ้นหลัก",
+                "chk-4": "ใช้รูปแบบการอธิบายผลงานด้วยกรอบแนวคิด STAR",
+                "chk-5": "มีข้อมูลติดต่อครบถ้วน โทรศัพท์ อีเมล ลิงก์ออนไลน์",
+                "chk-6": "ตรวจสอบตัวสะกด ไวยากรณ์ครบถ้วน 100%",
+                "checker-readiness": "คะแนนความพร้อม",
+                "checker-poor": "ระดับปรับปรุง: ควรระบุเนื้อหาสำคัญให้ครบถ้วนเพื่อสร้างแรงดึงดูดใจ",
+                "checker-good": "ระดับยอดเยี่ยม: โครงสร้างดีและครอบคลุมประเด็นหลัก พร้อมสำหรับสมัครศึกษาต่อและสมัครงาน!",
+                "port-section-subtitle": "พิมพ์เขียวแห่งความสำเร็จ",
+                "port-section-title": "โครงสร้างและหลักสูตรพื้นฐาน E-Portfolio / Portfolio",
+                "port-section-desc": "เพื่อเป็นแนวทางและสร้างองค์ความรู้แก่ผู้สมัครงานหรือเรียนต่อ ให้มีรากฐานข้อมูลที่ดีและมีชั้นเชิง",
+                "struct-card-1-title": "1. หน้าปก (Page Cover)",
+                "struct-card-1-desc": "หน้าด่านแรกที่ต้องดึงดูดสายตาอย่างดีเยี่ยม ไม่ควรใส่รายละเอียดหนาแน่นจนเกินไป เน้นการใช้ชื่อผู้สมัคร ภาพบุคคลที่ดูสุภาพ และชื่อเป้าหมายคณะ/ตำแหน่งที่ชัดเจนด้วยฟอนต์ที่อ่านง่ายที่สุด",
+                "struct-card-2-title": "2. ประวัติส่วนตัว (Resume)",
+                "struct-card-2-desc": "หน้าสรุปชีวิตและทักษะของคุณในแผ่นเดียว จัดวางประวัติการศึกษา ทักษะหลัก (Core Hard/Soft Skills) ช่องทางการติดต่อ และประวัติกิจกรรมที่ตรงเป้าหมายที่สุดไว้เป็นกลุ่มก้อนอย่างประณีต",
+                "struct-card-3-title": "3. ผลงานเด่น (Selected Works)",
+                "struct-card-3-desc": "หัวใจสำคัญของ Portfolio เลือกเฉพาะงานที่โดดเด่นที่สุดจำนวน 3-5 ชิ้นมาวิเคราะห์และโชว์วิธีการสร้างระบบ แก้ไขปัญหา และความสำเร็จ โดยไม่ควรระดมใส่ผลงานที่ไม่สมบูรณ์เข้าไป",
+                "struct-card-4-title": "4. การรับรองและกิจกรรม (Credentials)",
+                "struct-card-4-desc": "เกียรติบัตรและหลักฐานประกอบกิจกรรมนอกหลักสูตร จัดระเบียบภาพถ่ายร่วมกิจกรรมพร้อมเขียนคำอธิบายสั้นๆ เกี่ยวกับการเรียนรู้ที่ได้รับ ไม่ควรวางภาพซ้อนกันอย่างกระจัดกระจายและสะเปะสะปะ",
+                "star-subtitle": "STORYTELLING METHODOLOGY",
+                "star-title": "วิธีอธิบายผลงานด้วยกรอบแนวคิด \"STAR Method\"",
+                "star-desc": "กรอบความคิดระดับสากลที่ใช้ในวงการเทคโนโลยีและการประเมินระดับสูง เพื่อทำให้ผลงานที่ดูเรียบง่าย ดูเป็นระบบและวัดผลได้อย่างเป็นสากล",
+                "visual-subtitle": "สุนทรียศาสตร์และการจัดลำดับ",
+                "visual-title": "สุนทรียศาสตร์และการจัดวางพื้นที่ว่าง",
+                "visual-desc": "โครงสร้างของความงามเริ่มต้นที่การเว้นช่องว่าง (Whitespace) แฟ้มสะสมผลงานระดับแนวหน้าจะไม่เบียดเสียดข้อมูลไปทุกซอกมุม แต่จะใช้พื้นที่ว่างที่เหมาะสมในการนำสายตาของผู้ประเมินสู่จุดสำคัญทีละสเต็ป",
+                "rule-1-title": "กฎสีหลัก 60% (60% Color Rule)",
+                "rule-1-desc": "ใช้สีพื้นหลังที่สะอาดตา (ขาวหรือดำ) เพื่อให้เป็นเนื้อหลักของหน้าเพจ",
+                "rule-2-title": "โครงสร้างการจัดพิมพ์ 30%",
+                "rule-2-desc": "ใช้น้ำหนักและขนาดตัวอักษรเพื่อจัดระดับความสำคัญของข้อความ",
+                "visual-demo-lbl": "การสาธิตความต่างของสุนทรียศาสตร์",
+                "tips-subtitle": "กลยุทธ์ระดับสูง",
+                "tips-title": "เทคนิคและสิ่งที่ควรรู้สำหรับ E-Portfolio",
+                "tips-desc": "การทำแฟ้มสะสมผลงานออนไลน์ที่ดี ไม่เพียงแค่สวยงาม แต่ต้องแสดงออกถึงความเป็นมืออาชีพ ความใส่ใจในรายละเอียด และความทันสมัยทางด้านทักษะความรู้",
+                "tip-1-title": "ใช้ลิงก์สั้นและ QR Code",
+                "tip-1-desc": "หากปริ้นท์ผลงานออกมาเพื่อถือไปสัมภาษณ์ ต้องมี QR Code ลิงก์ตรงไปยังตัว E-Portfolio หรือวิดีโอแนะนำตัว เพื่อสร้างความลื่นไหล",
+                "tip-2-title": "การปรับแต่งความละเอียดรูปภาพ",
+                "tip-2-desc": "รูปผลงานต้องคมชัดแต่ไฟล์ต้องไม่หนักจนเกินไป การเปิดหน้าเว็บ E-Portfolio ที่ช้ากว่า 5 วินาทีมักส่งผลลบต่อความรู้สึกแรกของผู้ดู",
+                "tip-3-title": "การเชื่อมโยง Github และ LinkedIn",
+                "tip-3-desc": "สำหรับนักพัฒนาระบบ การเชื่อมโยงไปยังหน้าโปรไฟล์หลักที่มีประวัติงานจริง จะช่วยยกระดับความน่าเชื่อถือและความโปร่งใสของผลงานอย่างมาก",
+                "tip-4-title": "ระบบสลับภาษาหลายภาษา",
+                "tip-4-desc": "หากยื่นผลงานในองค์กรข้ามชาติหรือสถาบันระดับนานาชาติ ความสามารถในการสลับภาษาช่วยสื่อถึงความเป็นพลเมืองระดับโลก",
+                "dev-sub": "ข้อมูลผู้พัฒนาเว็บไซต์",
+                "dev-name": "นาย ภูธเนศ วงษ์นา",
+                "dev-role": "ที่ปรึกษาด้านการศึกษาและการสร้าง Portfolio",
+                "dev-bio": "มุ่งมั่นพัฒนาระบบและให้คำปรึกษาการสร้างสรรค์แฟ้มสะสมผลงานระดับมืออาชีพ เพื่อลดช่องว่างระหว่างไอเดียและการนำเสนอจริง ทำให้คุณพร้อมสำหรับการสมัครงานระดับพรีเมียมและเรียนต่อในสถาบันที่หวังไว้",
+                "dev-badge": "ผู้พัฒนาหลัก",
+                "footer-copyright": "ออกแบบมาเพื่อยกระดับทักษะการทำ Portfolio อย่างมีประสิทธิภาพสูงสุด ขับเคลื่อนด้วยมาตรฐานสากล"
+            },
+            en: {
+                "announcement": "PREMIUM E-PORTFOLIO ACADEMY & MASTER GUIDES",
+                "sub-logo": "E-Portfolio Blueprint Academy",
+                "menu-home": "Home",
+                "menu-portfolio": "Structure Guide",
+                "menu-star": "STAR Strategy",
+                "menu-design": "Visual Aesthetics",
+                "menu-tips": "Advanced Tips",
+                "menu-dev": "Developer",
+                "cta-start": "Get Started",
+                "badge": "The Future starts here",
+                "hero-title-sub": "Unlock Your Unlimited Potential",
+                "hero-title-main": "E-Portfolio Masterclass",
+                "hero-desc": "Learn how to craft extraordinary E-Portfolios & Portfolios for job applications or universities using world-class techniques and principles.",
+                "stat-1-num": "7 Languages",
+                "stat-1-lbl": "Instant translation change",
+                "stat-2-num": "STAR Method",
+                "stat-2-lbl": "Global standard for reporting",
+                "stat-3-num": "100%",
+                "stat-3-lbl": "Free access forever",
+                "stat-4-num": "Premium",
+                "stat-4-lbl": "International standards",
+                "checker-subtitle": "E-PORTFOLIO AUDIT SYSTEM",
+                "checker-title": "Evaluate Your Portfolio Readiness",
+                "checker-desc": "Check these key attributes to calculate your structure readiness score.",
+                "chk-1": "Stunning, high-res cover that hooks attention",
+                "chk-2": "Resume section highlights key achievements",
+                "chk-3": "Showcase 3-5 core highlight projects only",
+                "chk-4": "Explains projects using the STAR model structure",
+                "chk-5": "Has complete contact links, email & social",
+                "chk-6": "Proofread with 100% grammar accuracy",
+                "checker-readiness": "Readiness Score",
+                "checker-poor": "Needs Improvement: Ensure essential sections are complete.",
+                "checker-good": "Excellent Standard: Outstanding structure, ready for submittal!",
+                "port-section-subtitle": "BLUEPRINT FOR GLORY",
+                "port-section-title": "Essential E-Portfolio & Portfolio Principles",
+                "port-section-desc": "We build deep conceptual foundations so your work leaves a lasting impression on recruit committees.",
+                "struct-card-1-title": "1. Page Cover",
+                "struct-card-1-desc": "The first entry gate that must look stunning. Do not overcrowd information, focus on clean layout, nice typography, and targeted cover goals.",
+                "struct-card-2-title": "2. Resume (Profile)",
+                "struct-card-2-desc": "A summary of your life and skills on a single sheet. Group educational history, core skills (Hard/Soft), and contact details into tight alignments.",
+                "struct-card-3-title": "3. Selected Works",
+                "struct-card-3-desc": "The beating heart of your portfolio. Select only the top 3-5 most impactful projects to dissect, rather than placing half-done ones.",
+                "struct-card-4-title": "4. Credentials",
+                "struct-card-4-desc": "Organize certificate copies and pictures of extracurricular projects clearly. Add short captions explaining what you actually learned.",
+                "star-subtitle": "STORYTELLING METHODOLOGY",
+                "star-title": "Writing Projects with the \"STAR Method\"",
+                "star-desc": "A universally recognized narrative technique used in professional assessments to turn basic projects into structured, logical milestones.",
+                "visual-subtitle": "VISUAL HIERARCHY",
+                "visual-title": "Aesthetics and Negative Space Mastery",
+                "visual-desc": "Outstanding portfolios avoid overwhelming density. Use calculated negative space and typographic scale to direct the reviewer's eyes gracefully.",
+                "rule-1-title": "60% Primary Color Rule",
+                "rule-1-desc": "Deploy highly clean backgrounds (white or black) as the master canvas of the page.",
+                "rule-2-title": "30% Typography Structure",
+                "rule-2-desc": "Utilize bold weights and scale sizes to organize information hierarchy elegantly.",
+                "visual-demo-lbl": "VISUAL CONTRAST DEMO",
+                "tips-subtitle": "HIGH-LEVEL STRATEGY",
+                "tips-title": "Pro Tips for Modern E-Portfolio Creation",
+                "tips-desc": "A remarkable online presence demands extreme attention to detail, performance, and international clarity.",
+                "tip-1-title": "Shortened Links & QR Codes",
+                "tip-1-desc": "Always display high-res QR Codes pointing directly to your live website or introductory videos.",
+                "tip-2-title": "Image Asset Optimization",
+                "tip-2-desc": "Optimize file weights to ensure the portfolio loads in under 3 seconds to avoid reviewer fatigue.",
+                "tip-3-title": "Github & LinkedIn Links",
+                "tip-3-desc": "Link your genuine workspace to increase transparency and evidence of actual programming skills.",
+                "tip-4-title": "Multi-language Options",
+                "tip-4-desc": "Providing instant translation proves global readiness and supreme professionalism.",
+                "dev-sub": "WEBSITE DEVELOPER PROFILE",
+                "dev-name": "Mr. Phuthanet Wongna",
+                "dev-role": "Educational & Portfolio Consultant",
+                "dev-bio": "Dedicated to providing professional guidance in E-Portfolio creation, bridging the gap between creative ideas and presentation, preparing you for premium jobs and top-tier universities.",
+                "dev-badge": "Lead Developer",
+                "footer-copyright": "Designed for maximum achievement. Powered by international standards."
+            },
+            es: {
+                "announcement": "ACADEMIA PREMIUM DE GUÍAS DE E-PORTFOLIO",
+                "sub-logo": "Academia de Plantillas de E-Portfolio",
+                "menu-home": "Inicio",
+                "menu-portfolio": "Guía de Estructura",
+                "menu-star": "Estrategia STAR",
+                "menu-design": "Estética Visual",
+                "menu-tips": "Consejos Avanzados",
+                "menu-dev": "Desarrollador",
+                "cta-start": "Empezar",
+                "badge": "El futuro comienza hoy",
+                "hero-title-sub": "Libera tu potencial ilimitado",
+                "hero-title-main": "Clase Maestra de E-Portfolio",
+                "hero-desc": "Aprenda a crear E-Portfolios y Portafolios extraordinarios para solicitudes de empleo o universidades utilizando técnicas y principios de clase mundial.",
+                "stat-1-num": "7 Idiomas",
+                "stat-1-lbl": "Cambio instantáneo de idioma",
+                "stat-2-num": "Método STAR",
+                "stat-2-lbl": "Estándar global para informes",
+                "stat-3-num": "100%",
+                "stat-3-lbl": "Acceso libre de por vida",
+                "stat-4-num": "Premium",
+                "stat-4-lbl": "Estándares mundiales",
+                "checker-subtitle": "SISTEMA DE AUDITORÍA",
+                "checker-title": "Evalúa tu Nivel de Preparación",
+                "checker-desc": "Marca las secciones completadas para calcular tu puntuación.",
+                "chk-1": "Portada impactante y de alta calidad",
+                "chk-2": "Resumen profesional con logros principales",
+                "chk-3": "Mostrar solo 3 a 5 proyectos estelares",
+                "chk-4": "Explicación estructurada con modelo STAR",
+                "chk-5": "Enlaces de contacto completos y accesibles",
+                "chk-6": "Gramática revisada al 100% de precisión",
+                "checker-readiness": "Preparación",
+                "checker-poor": "Necesita mejoras: Completa los elementos esenciales requeridos.",
+                "checker-good": "Nivel Excelente: ¡Excelente portafolio, listo para enviar!",
+                "port-section-subtitle": "MAPA AL ÉXITO",
+                "port-section-title": "Principios Esenciales del Portafolio Eficaz",
+                "port-section-desc": "Establecemos bases sólidas para que su trabajo destaque inmediatamente ante los comités evaluadores.",
+                "struct-card-1-title": "1. Portada",
+                "struct-card-1-desc": "La primera entrada que debe lucir impresionante. No satures con información excesiva, enfócate en un diseño limpio y tipografía atractiva.",
+                "struct-card-2-title": "2. Currículum (Perfil)",
+                "struct-card-2-desc": "Un resumen de tu vida y habilidades en una sola hoja. Agrupa historia académica, habilidades principales (Duras/Blandas) y contactos.",
+                "struct-card-3-title": "3. Trabajos Seleccionados",
+                "struct-card-3-desc": "El corazón de tu portafolio. Selecciona solo de 3 a 5 de los proyectos más impactantes para detallar minuciosamente.",
+                "struct-card-4-title": "4. Credenciales",
+                "struct-card-4-desc": "Organiza copias de certificados y fotos de proyectos extracurriculares con subtítulos breves que expliquen lo aprendido.",
+                "star-subtitle": "METODOLOGÍA DE NARRATIVA",
+                "star-title": "Escribir Proyectos con el \"Método STAR\"",
+                "star-desc": "Una técnica de narrativa reconocida mundialmente para convertir proyectos básicos en hitos lógicos y estructurados.",
+                "visual-subtitle": "JERARQUÍA VISUAL",
+                "visual-title": "Dominio de la Estética y el Espacio Negativo",
+                "visual-desc": "Los portafolios excepcionales evitan la densidad abrumadora. Usa espaciados y jerarquías tipográficas de forma elegante.",
+                "rule-1-title": "Regla de Color Primario 60%",
+                "rule-1-desc": "Utiliza fondos muy limpios (blancos o negros) como lienzo principal.",
+                "rule-2-title": "30% Estructura Tipográfica",
+                "rule-2-desc": "Aplica negritas y escalas de tamaño para organizar la jerarquía de información.",
+                "visual-demo-lbl": "DEMOSTRACIÓN DE CONTRASTE",
+                "tips-subtitle": "ESTRATEGIA AVANZADA",
+                "tips-title": "Consejos Pro para tu E-Portfolio",
+                "tips-desc": "Una excelente presencia digital requiere atención a la velocidad, la claridad internacional y los pequeños detalles.",
+                "tip-1-title": "Enlaces cortos y Códigos QR",
+                "tip-1-desc": "Muestra códigos QR de alta definición para dirigir a los reclutadores a vídeos demostrativos.",
+                "tip-2-title": "Optimización de Imágenes",
+                "tip-2-desc": "Comprime tus archivos para asegurar la carga del sitio en menos de 3 segundos.",
+                "tip-3-title": "Enlaces de GitHub y LinkedIn",
+                "tip-3-desc": "Enlaza tus proyectos reales para generar confianza instantánea sobre tus conocimientos.",
+                "tip-4-title": "Opción Multilingüe",
+                "tip-4-desc": "Ofrecer traducción inmediata demuestra preparación para trabajar en ambientes globales.",
+                "dev-sub": "PERFIL DEL DESARROLLADOR",
+                "dev-name": "Sr. Phuthanet Wongna",
+                "dev-role": "Consultor de Educación y Portafolios",
+                "dev-bio": "Dedicado a brindar orientación profesional en la creación de E-Portfolios, cerrando la brecha entre las ideas creativas y la presentación, preparándolo para empleos premium y universidades de primer nivel.",
+                "dev-badge": "Desarrollador Principal",
+                "footer-copyright": "Diseñado para el máximo rendimiento. Desarrollado bajo estándares internacionales."
+            },
+            zh: {
+                "announcement": "高端 E-PORTFOLIO 作品集指南与学院",
+                "sub-logo": "高端 E-Portfolio 学院",
+                "menu-home": "首页",
+                "menu-portfolio": "结构指南",
+                "menu-star": "STAR 法则",
+                "menu-design": "视觉美学",
+                "menu-tips": "实战技巧",
+                "menu-dev": "开发者",
+                "cta-start": "开始学习",
+                "badge": "未来从这里开启",
+                "hero-title-sub": "释放你的无限潜能",
+                "hero-title-main": "E-Portfolio 大师课",
+                "hero-desc": "学习如何运用世界级的设计标准与叙事法则，构建在求学或求职中脱颖而出的卓越 E-Portfolio 个人作品集。",
+                "stat-1-num": "7 种语言",
+                "stat-1-lbl": "一键实时切换语言",
+                "stat-2-num": "STAR 法则",
+                "stat-2-lbl": "国际化项目陈述标准",
+                "stat-3-num": "100%",
+                "stat-3-lbl": "终身免费查阅学习",
+                "stat-4-num": "Premium",
+                "stat-4-lbl": "国际化美学设计",
+                "checker-subtitle": "作品集自检系统",
+                "checker-title": "评估您的作品集完整度",
+                "checker-desc": "勾选您已完成的要素，计算出您的整体准备指数。",
+                "chk-1": "高清、吸引人的高品质封面",
+                "chk-2": "简历部分清晰呈现核心技能与成就",
+                "chk-3": "仅展示 3 到 5 个最具代表性的核心项目",
+                "chk-4": "使用 STAR 模型逻辑结构化陈述项目",
+                "chk-5": "包含完整的联络链接、邮箱及社交主页",
+                "chk-6": "经过 100% 严格语法与拼写核对",
+                "checker-readiness": "准备度分值",
+                "checker-poor": "有待提高：请补全关键基本信息以满足行业标准。",
+                "checker-good": "表现卓越：架构极佳，可以随时投递！",
+                "port-section-subtitle": "成功之蓝图",
+                "port-section-title": "高价值 E-Portfolio 的核心基础",
+                "port-section-desc": "打下最扎实的内容基础，让评审和面试官对你的专业履历一目了然。",
+                "struct-card-1-title": "1. 封面设计 (Page Cover)",
+                "struct-card-1-desc": "给人的第一印象极度重要。避免铺设冗长信息，保持整洁排版、高档字体，并突出作品集的核心诉求。",
+                "struct-card-2-title": "2. 个人简历 (Resume)",
+                "struct-card-2-desc": "在单张页面上浓缩你的个人生活和技能。精心排列教育背景、核心技能（硬技能/软技能）和联系方式。",
+                "struct-card-3-title": "3. 甄选案例 (Selected Works)",
+                "struct-card-3-desc": "作品集的核心关键。仅挑选3至5个最具代表性和影响力深远的项目进行深度剖析，切忌放入不完整的信息。",
+                "struct-card-4-title": "4. 证明材料 (Credentials)",
+                "struct-card-4-desc": "规范组织证书副本及课外项目照片。添加简短的文本说明，说明你在此过程中学习到了何种实质能力。",
+                "star-subtitle": "故事叙事方法论",
+                "star-title": "运用 \"STAR 叙事法则\" 陈述项目",
+                "star-desc": "一项全球通用的专业项目陈述模型，帮助你将普通的项目经历转变成极具逻辑深度和结构性的里程碑。",
+                "visual-subtitle": "视觉层级美学",
+                "visual-title": "极简留白与美学布局的艺术",
+                "visual-desc": "卓越的作品集懂得规避令人窒息的内容堆砌。巧妙利用留白和排版层级，极其自然优雅地引导评委的视线。",
+                "rule-1-title": "60% 基础色规则",
+                "rule-1-desc": "选用极其纯粹整洁的背景（白色或黑色）作为全局的核心画布。",
+                "rule-2-title": "30% 精排字体架构",
+                "rule-2-desc": "利用字体的粗细和字号比例来组织高雅的页面层级和阅读体验。",
+                "visual-demo-lbl": "视觉对比演示",
+                "tips-subtitle": "高端战略思维",
+                "tips-title": "高端 E-Portfolio 实战技巧与避坑指南",
+                "tips-desc": "卓越的在线形象不仅需要美学基础，还要在速度响应、国际适应力上精益求精。",
+                "tip-1-title": "短链接与二维码配合",
+                "tip-1-desc": "如果打印纸质简历去面试，务必提供高清二维码，引导面试官直接观看演示视频或在线项目。",
+                "tip-2-title": "图片资源压榨与优化",
+                "tip-2-desc": "优化无损图片，确保您的作品集网站在 3 秒内完全加载，避免由于等待造成的流失。",
+                "tip-3-title": "打通 Github 与 LinkedIn",
+                "tip-3-desc": "公开你的真实项目历史和专业认证，提供最高效的能力和真实性证明。",
+                "tip-4-title": "多语言切换系统",
+                "tip-4-desc": "提供便捷的多国语言翻译，彰显您面对国际化商业环境时的巨大潜能与自信。",
+                "dev-sub": "网站开发者履历",
+                "dev-name": "Phuthanet Wongna 先生",
+                "dev-role": "教育与个人作品集专家顾问",
+                "dev-bio": "致力于在 E-Portfolio 创作中提供专业指导，架起创意构思与完美呈现之间的桥梁，助您做好充分准备以应对高端职位面试与顶尖学府申请。",
+                "dev-badge": "首席开发者",
+                "footer-copyright": "为追求极致成果而设计。基于全球国际化行业标准体系。"
+            },
+            ja: {
+                "announcement": "プレミアム E-PORTFOLIO ガイド＆アカデミー",
+                "sub-logo": "プレミアム E-Portfolio アカデミー",
+                "menu-home": "ホーム",
+                "menu-portfolio": "構造ガイド",
+                "menu-star": "STAR手法",
+                "menu-design": "ビジュアル美学",
+                "menu-tips": "テクニック",
+                "menu-dev": "開発者",
+                "cta-start": "学習を始める",
+                "badge": "未来はここから始まる",
+                "hero-title-sub": "あなたの可能性を解き放つ",
+                "hero-title-main": "E-Portfolio マスタリー",
+                "hero-desc": "世界基準のテクニックと原則を活用して、求職活動や進学で圧倒的に有利になる E-Portfolio の作成方法を体系的に解説します。",
+                "stat-1-num": "7言語",
+                "stat-1-lbl": "一瞬で言語変更可能",
+                "stat-2-num": "STAR手法",
+                "stat-2-lbl": "国際評価基準に準拠",
+                "stat-3-num": "100%",
+                "stat-3-lbl": "完全無料ライブラリ",
+                "stat-4-num": "Premium",
+                "stat-4-lbl": "グローバル基準デザイン",
+                "checker-subtitle": "ポートフォリオ自動検証システム",
+                "checker-title": "あなたの作品集의 準備度判定",
+                "checker-desc": "すでに準備できている要件にチェックを入れて、完成レベルの指標を計算します。",
+                "chk-1": "第一印象を魅了する美しい高解像度の表紙",
+                "chk-2": "主要スキルと実績が簡潔に示されたレジュメ",
+                "chk-3": "最も説得力のある厳選した3〜5の主要プロジェクト",
+                "chk-4": "STARモデル構造による体系的なプロジェクト解説",
+                "chk-5": "Eメールや各種リンクなど正確な連絡先一覧",
+                "chk-6": "文法やタイポエラーが100%検証されていること",
+                "checker-readiness": "準備レベル指数",
+                "checker-poor": "改善が必要：採用を成功させるための必須項目が不足しています。",
+                "checker-good": "卓越レベル：優れた構成です。いつでも提出可能です！",
+                "port-section-subtitle": "成功へのロードマップ",
+                "port-section-title": "E-Portfolio / Portfolio 基礎レッスン",
+                "port-section-desc": "審査官や採用チームを惹きつける、優れた作品集の基本骨格を構築します。",
+                "struct-card-1-title": "1. 表紙デザイン",
+                "struct-card-1-desc": "最初のエントリーゲートは視覚的に洗練されている必要があります。情報を過密にせず、クリーンなレイアウトと美しいフォントに焦点をあてます。",
+                "struct-card-2-title": "2. 履歴書・経歴書",
+                "struct-card-2-desc": "あなたの人生とスキルを1枚の用紙に凝縮します。学歴、コアスキル（ハード/ソフト）、連絡先情報を整然とグループ化します。",
+                "struct-card-3-title": "3. 厳選プロジェクト",
+                "struct-card-3-desc": "ポートフォリオの心臓部。未完成のプロジェクトを乱雑に並べるのではなく、影響力のある代表作3〜5件に厳選します。",
+                "struct-card-4-title": "4. 実績証明",
+                "struct-card-4-desc": "資格証明書や課外活動の写真を綺麗に配置。どのようなスキルを習得したかを分かりやすく短い文章で補足します。",
+                "star-subtitle": "ストーリーテリング記述法",
+                "star-title": "\"STAR手法\" を用いたプロジェクト解説",
+                "star-desc": "世界中の一流企業で認められている物語的な文章モデル。単なる成果を、論理的で説得力のある実績へと変貌させます。",
+                "visual-subtitle": "視覚的ヒエラルキー",
+                "visual-title": "余白の美学とレイアウト構成",
+                "visual-desc": "優れた作品集は密度の過剰さを回避します。慎重に計算された余白と文字の太さのコントラストで、採用審査員の視線を美しく誘導します。",
+                "rule-1-title": "60% プライマリカラー規則",
+                "rule-1-desc": "背景色は非常にシンプル（白または黒）に統一し、作品そのものを際立たせます。",
+                "rule-2-title": "30% タイポグラフィ構造",
+                "rule-2-desc": "太さとサイズのコントラストを利用して、情報の重要度をエレガントに構築します。",
+                "visual-demo-lbl": "コントラストのデモンストレーション",
+                "tips-subtitle": "アドバンスト戦略",
+                "tips-title": "最高評価を得るための技術と心得",
+                "tips-desc": "最高のデジタルプレゼンスを作るには、見た目だけでなく高速な読み込みとグローバルな視点が必要です。",
+                "tip-1-title": "短縮リンクとQRコード",
+                "tip-1-desc": "紙 of 資料を持参する場合でも、直接アクセスできるQRコードを提示し、動画などの付加価値を見せます。",
+                "tip-2-title": "アセット画像の圧縮最適化",
+                "tip-2-desc": "ページの読み込みが 3 秒を超える場合、離脱率が高くなります。適切な画像圧縮を行いましょう。",
+                "tip-3-title": "Github・LinkedInの活用",
+                "tip-3-desc": "開発プロセスの透明性を担保するため、アクティブな公開リポジトリや経歴を提示します。",
+                "tip-4-title": "多言語切り替え機能",
+                "tip-4-desc": "グローバル企業への応募では、複数言語対応 of 仕組み自体が国際的な競争力を実証します。",
+                "dev-sub": "ウェブサイト開発者のご紹介",
+                "dev-name": "プタネート・ウォンナー氏",
+                "dev-role": "教育・ポートフォリオ作成シニアアドバイザー",
+                "dev-bio": "創造的なアイデアと実際のプレゼンテーションの間のギャップを埋め、プレミアムな就職活動や難関大学への進学に備えるための、E-Portfolio 作成に関するプロフェッショナルな指導を提供することに情熱を注いでいます。",
+                "dev-badge": "リードデベロッパー",
+                "footer-copyright": "最高の結果を得るために設計されています。グローバルな国際基準に準拠。"
+            },
+            ms: {
+                "announcement": "AKADEMI & PANDUAN PREMIUM E-PORTFOLIO",
+                "sub-logo": "Akademi Blueprint E-Portfolio",
+                "menu-home": "Utama",
+                "menu-portfolio": "Panduan Struktur",
+                "menu-star": "Strategi STAR",
+                "menu-design": "Estetik Visual",
+                "menu-tips": "Tip Lanjutan",
+                "menu-dev": "Pembangun",
+                "cta-start": "Mula Belajar",
+                "badge": "Masa depan bermula di sini",
+                "hero-title-sub": "Buka Potensi Luar Saya",
+                "hero-title-main": "E-Portfolio Masterclass",
+                "hero-desc": "Ketahui cara membina E-Portfolio dan Portfolio berkualiti tinggi untuk permohonan kerja atau pengajian universiti menggunakan teknik dan prinsip bertaraf dunia.",
+                "stat-1-num": "7 Bahasa",
+                "stat-1-lbl": "Tukar bahasa serta-merta",
+                "stat-2-num": "Kaedah STAR",
+                "stat-2-lbl": "Standard global untuk laporan",
+                "stat-3-num": "100%",
+                "stat-3-lbl": "Akses percuma selamanya",
+                "stat-4-num": "Premium",
+                "stat-4-lbl": "Standard antarabangsa",
+                "checker-subtitle": "SISTEM AUDIT KESEDIAAN",
+                "checker-title": "Saring Skor Kesediaan Portfolio Anda",
+                "checker-desc": "Sila tanda kriteria yang lengkap untuk melihat prestasi peratusan kesediaan anda.",
+                "chk-1": "Halaman hadapan yang kemas, estetik & memukau",
+                "chk-2": "Rumusan resume mengandungi pencapaian utama",
+                "chk-3": "Memaparkan 3-5 pilihan hasil kerja berkualiti sahaja",
+                "chk-4": "Penerangan projek mengikut kerangka model STAR",
+                "chk-5": "Maklumat hubungan yang aktif (e-mel, profil)",
+                "chk-6": "Tiada kesilapan ejaan atau tatabahasa 100%",
+                "checker-readiness": "Skor Kesediaan",
+                "checker-poor": "Perlukan Penambahbaikan: Sila isi data asas penting untuk menarik penilai.",
+                "checker-good": "Tahap Terbaik: Struktur tersusun kemas. Anda sedia untuk memohon kerja!",
+                "port-section-subtitle": "PELAN KEJAYAAN",
+                "port-section-title": "Asas Pembinaan E-Portfolio / Portfolio",
+                "port-section-desc": "Kami menyediakan asas pemahaman terbaik bagi membolehkan kerja anda memikat perhatian panel penilai dengan cepat.",
+                "struct-card-1-title": "1. Halaman Muka Depan",
+                "struct-card-1-desc": "Gerbang kemasukan utama yang wajib kelihatan menawan. Jangan letak maklumat yang terlalu padat, fokus pada susun atur bersih dan tipografi menarik.",
+                "struct-card-2-title": "2. Resume (Profil)",
+                "struct-card-2-desc": "Rumusan sejarah hidup dan kepakaran anda dalam satu lembaran. Susun sejarah akademik, kemahiran (Keras/Lembut), dan maklumat perhubungan rapat.",
+                "struct-card-3-title": "3. Hasil Kerja Terpilih",
+                "struct-card-3-desc": "Nadi utama portfolio anda. Pilih hanya 3-5 projek terbaik yang paling memberi impak untuk dibedah secara terperinci.",
+                "struct-card-4-title": "4. Pengiktirafan",
+                "struct-card-4-desc": "Susun salinan sijil dan gambar projek kokurikulum secara kemas. Tambahkan kapsyen ringkas yang menerangkan apa yang anda pelajari.",
+                "star-subtitle": "METODOLOGI PENCERITAAN",
+                "star-title": "Menulis Projek menggunakan \"Kaedah STAR\"",
+                "star-desc": "Teknik penceritaan yang diiktiraf di seluruh dunia untuk mengubah projek biasa menjadi rekod pencapaian yang logik dan berstruktur.",
+                "visual-subtitle": "HIERARKI VISUAL",
+                "visual-title": "Penguasaan Estetik dan Ruang Kosong",
+                "visual-desc": "Portfolio yang cemerlang mengelakkan kepadatan melampau. Gunakan ruang kosong dan skala fon secara harmoni untuk menarik perhatian panel penilai.",
+                "rule-1-title": "Peraturan Warna Utama 60%",
+                "rule-1-desc": "Gunakan warna latar belakang yang bersih (putih atau hitam) sebagai kanvas utama halaman.",
+                "rule-2-title": "30% Struktur Tipografi",
+                "rule-2-desc": "Gunakan ketebalan dan skala saiz untuk menyusun hierarki maklumat secara teratur.",
+                "visual-demo-lbl": "DEMONSTRASI KONTRAST VISUAL",
+                "tips-subtitle": "STRATEGI TINGGI",
+                "tips-title": "Tip Penting untuk E-Portfolio Anda",
+                "tips-desc": "Profil digital yang baik mestilah pantas dibuka, mudah dibaca dan memaparkan kredibiliti antarabangsa.",
+                "tip-1-title": "Gunakan Pautan Pendek & Kod QR",
+                "tip-1-desc": "Sekiranya membawa portfolio fizikal semasa temu duga, sertakan Kod QR untuk pautan terus ke video demonstrasi.",
+                "tip-2-title": "Pengoptimuman Saiz Gambar",
+                "tip-2-desc": "Pastikan saiz fail gambar dioptimumkan supaya laman web boleh dibuka sepenuhnya dalam tempoh 3 saat sahaja.",
+                "tip-3-title": "Sertakan Pautan Github & LinkedIn",
+                "tip-3-desc": "Pautkan portfolio dengan hasil kerja sebenar anda di internet bagi meningkatkan elemen kepercayaan.",
+                "tip-4-title": "Fungsi Pelbagai Bahasa",
+                "tip-4-desc": "Menyediakan pilihan bahasa menunjukkan kesediaan anda untuk beroperasi di peringkat global.",
+                "dev-sub": "PROFIL PEMBANGUN LAMAN WEB",
+                "dev-name": "Encik Phuthanet Wongna",
+                "dev-role": "Pakar Rujuk Portfolio & Pendidikan",
+                "dev-bio": "Berdedikasi untuk memberikan bimbingan profesional dalam pembuatan E-Portfolio, merapatkan jurang antara idea kreatif dan persembahan, bagi menyediakan anda untuk pekerjaan premium dan universiti terkemuka.",
+                "dev-badge": "Pembangun Utama",
+                "footer-copyright": "Direka untuk pencapaian optimum. Dikuasakan oleh standard antarabangsa."
+            },
+            pt: {
+                "announcement": "ACADEMIA E GUIAS PREMIUM DE E-PORTFOLIO",
+                "sub-logo": "Academia de Modelos de E-Portfolio",
+                "menu-home": "Início",
+                "menu-portfolio": "Guia de Estrutura",
+                "menu-star": "Estratégia STAR",
+                "menu-design": "Estética Visual",
+                "menu-tips": "Dicas Avançadas",
+                "menu-dev": "Desenvolvedor",
+                "cta-start": "Começar",
+                "badge": "O futuro começa aqui",
+                "hero-title-sub": "Desbloqueie seu Potencial Ilimitado",
+                "hero-title-main": "E-Portfolio Masterclass",
+                "hero-desc": "Aprenda a criar E-Portfolios extraordinários para candidaturas de emprego ou universidades usando técnicas e princípios de nível internacional.",
+                "stat-1-num": "7 Idiomas",
+                "stat-1-lbl": "Mudança instantânea de idioma",
+                "stat-2-num": "Método STAR",
+                "stat-2-lbl": "Padrão global para relatórios",
+                "stat-3-num": "100%",
+                "stat-3-lbl": "Acesso livre e gratuito",
+                "stat-4-num": "Premium",
+                "stat-4-lbl": "Estética internacional",
+                "checker-subtitle": "SISTEMA DE AUDITORIA DE PORTFÓLIO",
+                "checker-title": "Calcule Seu Índice de Prontidão",
+                "checker-desc": "Marque as caixas para calcular a porcentagem de integridade estrutural do seu portfólio.",
+                "chk-1": "Capa elegante e de alta definição para capturar atenção",
+                "chk-2": "Resumo profissional listando competências principais",
+                "chk-3": "Destaque de apenas 3 a 5 projetos de grande peso",
+                "chk-4": "Projetos detalhados sob a estrutura metodológica STAR",
+                "chk-5": "Dados de contato fáceis e consolidados no arquivo",
+                "chk-6": "Revisão ortográfica e gramática impecável",
+                "checker-readiness": "Índice de Prontidão",
+                "checker-poor": "Requer Ajustes: Complete os dados fundamentais para melhorar a aceitação.",
+                "checker-good": "Padrão Excelente: Estrutura fantástica! Você está pronto para submetê-lo.",
+                "port-section-subtitle": "PROJETO DE SUCESSO",
+                "port-section-title": "Pilares para um E-Portfolio Marcante",
+                "port-section-desc": "Criamos bases claras para que a apresentação dos seus projetos causem grande impacto nos recrutadores.",
+                "struct-card-1-title": "1. Capa de Página",
+                "struct-card-1-desc": "A primeira porta de entrada deve parecer deslumbrante. Não sobrecarregue com informações desnecessárias, foque em um layout limpo.",
+                "struct-card-2-title": "2. Currículo (Perfil)",
+                "struct-card-2-desc": "Um resumo de sua vida e habilidades em uma única folha. Agrupe histórico acadêmico, habilidades principais (Duras/Suaves) e contatos.",
+                "struct-card-3-title": "3. Trabalhos Selecionados",
+                "struct-card-3-desc": "O coração do seu portfólio. Selecione apenas os 3-5 melhores projetos para detalhar minuciosamente.",
+                "struct-card-4-title": "4. Credenciais",
+                "struct-card-4-desc": "Organize certificados e fotos de projetos de forma organizada. Adicione legendas curtas explicando o aprendizado real obtido.",
+                "star-subtitle": "METODOLOGIA DE NARRATIVA",
+                "star-title": "Escrever Projetos com o \"Método STAR\"",
+                "star-desc": "Uma técnica narrativa reconhecida mundialmente para converter experiências em conquistas lógicas e estruturadas.",
+                "visual-subtitle": "HIERARQUIA VISUAL",
+                "visual-title": "Domínio da Estética e do Espaço Negativo",
+                "visual-desc": "Portfólios excelentes evitam densidade esmagadora. Use espaços em branco e tamanhos tipográficos de forma equilibrada.",
+                "rule-1-title": "Regra de Cor Primária 60%",
+                "rule-1-desc": "Utilize fundos muito limpos (brancos ou pretos) como tela master da página.",
+                "rule-2-title": "30% Estructura Tipográfica",
+                "rule-2-desc": "Use espessuras e escalas de tamanho para organizar a hierarquia de forma elegante.",
+                "visual-demo-lbl": "DEMONSTRASI KONTRAST VISUAL",
+                "tips-subtitle": "ESTRATÉGIA DE NÍVEL ALTO",
+                "tips-title": "Dicas Pro para seu E-Portfolio",
+                "tips-desc": "Uma presença digital forte requer atenção à velocidade, clareza linguística global e cuidado minucioso com a entrega.",
+                "tip-1-title": "Links curtos e Códigos QR",
+                "tip-1-desc": "Ao portar apresentações impressas em entrevistas, inclua QR codes que levem diretamente ao portfólio digital ou vídeo explicativo.",
+                "tip-2-title": "Otimização de Peso das Imagens",
+                "tip-2-desc": "Imagens pesadas fazem páginas demorarem. Otimize seus arquivos para que o site abra em até 3 segundos.",
+                "tip-3-title": "Conexão com Github e LinkedIn",
+                "tip-3-desc": "Vincule suas plataformas profissionais para que suas certificações e projetos tenham validação de verdade.",
+                "tip-4-title": "Opções Multilíngues",
+                "tip-4-desc": "A possibilidade de ler seu histórico em outros idiomas demonstra preparação imediata para o mercado de trabalho global.",
+                "dev-sub": "PERFIL DO DESENVOLVEDOR DA PÁGINA",
+                "dev-name": "Sr. Phuthanet Wongna",
+                "dev-role": "Consultor de Educação e Portfólios",
+                "dev-bio": "Dedicado a fornecer orientação profissional na criação de E-Portfolios, estreitando a lacuna entre ideias criativas e apresentação, preparando você para empregos premium e universidades de primeira linha.",
+                "dev-badge": "Desenvolvimento Líder",
+                "footer-copyright": "Desenhado para o alcance dos melhores resultados. Baseado em padrões internacionais."
+            }
+        };
+
+        // STAR Interactive simulation values
+        const starDatabase = {
+            s: {
+                title: {
+                    th: "Situation (สถานการณ์)",
+                    en: "Situation (Context)",
+                    es: "Situación (Contexto)",
+                    zh: "Situation (背景情境)",
+                    ja: "Situation (背景と状況)",
+                    ms: "Situasi (Konteks)",
+                    pt: "Situação (Contexto)"
+                },
+                body: {
+                    edu: {
+                        th: "ในภาคเรียนที่ผ่านมา เกิดปัญหานักเรียนในชมรมไม่สามารถค้นหาข้อมูลหนังสืออ้างอิงได้อย่างถูกต้อง ส่งผลให้รายงานทางวิชาการล่าช้าและขาดความน่าเชื่อถือในข้อมูลอ้างอิง",
+                        en: "Last semester, club students struggled to find accurate academic references, causing severe delays and lack of credibility in their term research papers."
+                    },
+                    dev: {
+                        th: "แอปพลิเคชันหลักของแผนกมีอัตราการตอบสนองที่ล่าช้าอย่างมากในช่วงที่มีปริมาณผู้ใช้งานเข้าถึงพร้อมกันสูงกว่า 10,000 คน ส่งผลให้อัตราลูกค้ายกเลิกคำสั่งซื้อสูงถึง 12%",
+                        en: "Our primary legacy department portal suffered latency spikes during concurrent peak traffic exceeding 10,000 active users, directly driving a 12% drop-off rate."
+                    }
+                }
+            },
+            t: {
+                title: {
+                    th: "Task (โจทย์/หน้าที่ความรับผิดชอบ)",
+                    en: "Task (Objective)",
+                    es: "Tarea (Objetivo)",
+                    zh: "Task (任务与职责)",
+                    ja: "Task (課題と課された目標)",
+                    ms: "Tugas (Objektif)",
+                    pt: "Tarefa (Objetivo)"
+                },
+                body: {
+                    edu: {
+                        th: "ฉันได้รับมอบหมายจากคุณครูที่ปรึกษาให้ทำหน้าที่เป็นประธานโครงการเพื่อออกแบบระบบการจัดการข้อมูลอ้างอิงและบรรณานุกรมเพื่อช่วยลดขั้นตอนการค้นคว้าของเพื่อนๆ",
+                        en: "I was appointed project lead by our advisor to architect a brand new system designed to simplify citation sorting and academic resource sharing."
+                    },
+                    dev: {
+                        th: "ฉันต้องรับหน้าที่ในการระบุคอขวดของระบบ ค้นหาทางเลือกของหน่วยจัดเก็บฐานข้อมูลแบบกระจายตัว และลดความหน่วงเวลาตอบสนองลงไม่น้อยกว่า 50%",
+                        en: "I was tasked to pinpoint the precise memory leak bottleneck, architect a distributed storage mechanism, and slice page latency by at least 50%."
+                    }
+                }
+            },
+            a: {
+                title: {
+                    th: "Action (การกระทำที่คุณทำลงไป)",
+                    en: "Action (Your Execution)",
+                    es: "Acción (Tu Ejecución)",
+                    zh: "Action (你的具体行动)",
+                    ja: "Action (起こした具体的アクション)",
+                    ms: "Tindakan (Pelaksanaan Anda)",
+                    pt: "Ação (Sua Execução)"
+                },
+                body: {
+                    edu: {
+                        th: "ฉันได้จัดตั้งทีม 3 คนเพื่อพัฒนาแบบสำรวจและประยุกต์ใช้โปรแกรมสแกนอ้างอิงแบบอัตโนมัติ พร้อมทั้งจัดเซสชันอบรมการใช้งานผ่านออนไลน์สัปดาห์ละ 2 ชั่วโมง",
+                        en: "I managed a team of three to aggregate reference APIs, deployed a central cloud dashboard, and initiated a bi-weekly 2-hour software training session."
+                    },
+                    dev: {
+                        th: "ฉันได้เขียนสคริปต์ปรับปรุงฐานข้อมูลใหม่ ทำการขจัดข้อมูลซ้ำซ้อนในแคชฐานข้อมูล และย้ายระบบขึ้นไปไว้บนระบบจัดสรรข้อมูลแบบยืดหยุ่นที่ขยายตัวอัตโนมัติ",
+                        en: "I refactored legacy database queries, implemented Redis distributed cache arrays, and migrated historical nodes to a dynamic auto-scaling environment."
+                    }
+                }
+            },
+            r: {
+                title: {
+                    th: "Result (ผลลัพธ์ที่เป็นรูปธรรม)",
+                    en: "Result (Measurable Outcome)",
+                    es: "Resultado (Logros Medibles)",
+                    zh: "Result (量化的具体成果)",
+                    ja: "Result (測定可能な最終成果)",
+                    ms: "Keputusan (Hasil Boleh Diukur)",
+                    pt: "Resultado (Resultados Mensuráveis)"
+                },
+                body: {
+                    edu: {
+                        th: "เพื่อนในชมรมสามารถส่งงานวิจัยได้ตรงเวลาเพิ่มขึ้น 40% และความถูกต้องของการจัดทำบรรณานุกรมมีอัตราความผิดพลาดลดลงจนเป็นศูนย์",
+                        en: "Research submission rates surged by 40% within six weeks, and incorrect reference citations dropped completely to absolute zero."
+                    },
+                    dev: {
+                        th: "ความเร็วในการตอบสนองของระบบเพิ่มสูงขึ้น 65% อัตราการสูญเสียลูกค้าระหว่างการชำระเงินลดเหลือไม่ถึง 1% และระบบมีความเสถียรไร้การล่ม",
+                        en: "We achieved a 65% speedup in average response times, compressed checkout failures to under 1%, and maintained zero server outages."
+                    }
+                }
+            }
+        };
+
+        // State variables
+        let currentLang = 'th';
+        let activeSTAR = 's';
+        let activeStyle = 'edu';
+
+        // Function to switch language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Update current selected language text in UI
+            const langNames = {
+                th: 'ไทย',
+                en: 'English',
+                es: 'Español',
+                zh: '中文',
+                ja: '日本語',
+                ms: 'Melayu',
+                pt: 'Português'
+            };
+            
+            // Sync all dropdown labels
+            if(document.getElementById('currentLangName')) {
+                document.getElementById('currentLangName').textContent = langNames[lang] || 'ไทย';
+            }
+            
+            // Auto close dropdown
+            document.getElementById('langDropdown').classList.add('hidden');
+
+            // Render STAR Workshop Language update
+            renderSTARContent();
+
+            // Recalculate score text language
+            calculateScore();
+        }
+
+        // Dropdown toggle for Top bar
+        function toggleLangDropdown() {
+            const dropdown = document.getElementById('langDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', function(e){
+            const container = document.getElementById('langDropdownContainer');
+            if (container && !container.contains(e.target)) {
+                document.getElementById('langDropdown').classList.add('hidden');
+            }
+        });
+
+        // Mobile Menu Drawer Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const openIcon = document.getElementById('menuOpenIcon');
+            const closeIcon = document.getElementById('menuCloseIcon');
+            
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        // Theme Toggle (Pure Light White background / Premium Dark mode background)
+        function toggleTheme() {
+            const htmlElement = document.documentElement;
+            if (htmlElement.classList.contains('dark')) {
+                // Switch to luxurious true Light Theme (Perfect White background)
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                // Switch back to Dark Theme
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcons();
+        }
+
+        // Sync icons and buttons relative to theme states
+        function updateThemeIcons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const sunIcon = document.getElementById('sunIcon');
+            const moonIcon = document.getElementById('moonIcon');
+
+            if (isDark) {
+                if (sunIcon) sunIcon.classList.remove('hidden');
+                if (moonIcon) moonIcon.classList.add('hidden');
+            } else {
+                if (sunIcon) sunIcon.classList.add('hidden');
+                if (moonIcon) moonIcon.classList.remove('hidden');
+            }
+        }
+
+        // Fallback profile image handling if the Google Drive API blocks hotlinking
+        function handleImageLoadError() {
+            const devImage = document.getElementById('devImage');
+            // Replaces with a premium, high-contrast aesthetic profile image as fallback
+            devImage.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop";
+            console.log("Drive load blocked, streaming fallback elegant profile image.");
+        }
+
+        // Switch STAR Simulator Tabs
+        function switchSTARTab(letter) {
+            activeSTAR = letter;
+            
+            // Toggle active styles on tabs
+            const tabs = ['s', 't', 'a', 'r'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (t === letter) {
+                    el.className = "py-2 text-center text-xs md:text-sm font-mono tracking-widest uppercase font-semibold text-zinc-900 dark:text-white border-b-2 border-zinc-900 dark:border-white";
+                } else {
+                    el.className = "py-2 text-center text-xs md:text-sm font-mono tracking-widest uppercase font-semibold text-zinc-400 dark:text-zinc-500 border-b-2 border-transparent";
+                }
+            });
+
+            renderSTARContent();
+        }
+
+        // Switch STAR Style (Education / Development)
+        function changeSTARStyle(style) {
+            activeStyle = style;
+            
+            // Toggle active buttons
+            const styles = ['edu', 'dev'];
+            styles.forEach(s => {
+                const el = document.getElementById(`style-${s}`);
+                if (s === style) {
+                    el.className = "px-3 py-1 bg-black dark:bg-white text-white dark:text-black text-xs font-mono rounded-sm transition";
+                } else {
+                    el.className = "px-3 py-1 bg-zinc-200 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white text-xs font-mono rounded-sm transition";
+                }
+            });
+
+            renderSTARContent();
+        }
+
+        // Render calculated text into STAR Simulator DOM
+        function renderSTARContent() {
+            const starLetterEl = document.getElementById('starLetter');
+            const starTitleEl = document.getElementById('starTitle');
+            const starBodyEl = document.getElementById('starBody');
+
+            if (starLetterEl && starTitleEl && starBodyEl) {
+                // Update letter
+                starLetterEl.textContent = activeSTAR.toUpperCase();
+                
+                // Update localized Title
+                const rawTitle = starDatabase[activeSTAR].title[currentLang] || starDatabase[activeSTAR].title['en'];
+                starTitleEl.textContent = rawTitle;
+
+                // Update localized and styled body
+                const bodyTranslation = starDatabase[activeSTAR].body[activeStyle][currentLang] || starDatabase[activeSTAR].body[activeStyle]['en'];
+                starBodyEl.textContent = bodyTranslation;
+            }
+        }
+
+        // Interactive Checklist Score system
+        function calculateScore() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            let score = 0;
+            checkboxes.forEach(chk => {
+                if(chk.checked) {
+                    score += parseInt(chk.value);
+                }
+            });
+
+            // Update DOM elements
+            const progressBar = document.getElementById('progressBar');
+            const scoreText = document.getElementById('scoreText');
+            const feedbackBox = document.getElementById('feedbackBox');
+
+            if(progressBar && scoreText) {
+                progressBar.style.width = score + '%';
+                scoreText.textContent = score + '%';
+            }
+
+            // Interactive feedback details depending on translated state
+            if(feedbackBox) {
+                if(score > 0) {
+                    feedbackBox.classList.remove('hidden');
+                    if(score >= 80) {
+                        feedbackBox.textContent = translations[currentLang]["checker-good"] || "Perfect Portfolio Checklist State!";
+                        feedbackBox.className = "mt-6 p-4 rounded-sm bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 text-center text-xs text-emerald-700 dark:text-emerald-400 font-semibold";
+                    } else {
+                        feedbackBox.textContent = translations[currentLang]["checker-poor"] || "Progressing. Keep filling essential sections.";
+                        feedbackBox.className = "mt-6 p-4 rounded-sm bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-center text-xs text-zinc-600 dark:text-zinc-400";
+                    }
+                } else {
+                    feedbackBox.classList.add('hidden');
+                }
+            }
+        }
+
+        // Initialize Lucide Icons & Default Theme settings on page mount
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Sync with local storage theme preference or default to dark
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            updateThemeIcons();
+            
+            // Start default Thai language package and render simulator content
+            changeLanguage('th');
+            renderSTARContent();
+        });
+    </script>
+</body>
+</html>
